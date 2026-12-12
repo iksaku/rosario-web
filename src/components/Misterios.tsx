@@ -1,4 +1,4 @@
-import { createSignal, For, onMount, Show } from "solid-js"
+import { createSignal, For, onSettled, Show } from "solid-js"
 
 interface MisterioSet {
     label: string
@@ -67,7 +67,7 @@ export default function () {
     const [openKey, setOpenKey] = createSignal<MisteriosValidos | undefined>()
     const [todayKey, setTodayKey] = createSignal<MisteriosValidos | undefined>()
 
-    onMount(() => {
+    onSettled(() => {
         // Client-side only: SSR weekday (UTC) can differ from the visitor's.
         const today = todaysKey()
         setTodayKey(today)
